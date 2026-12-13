@@ -17,7 +17,7 @@ Jamcraft is a modern single-page portfolio website for James Herr (MrSeveral), a
 - **Build Tool:** Vite 6.4.1
 - **UI Library:** Mantine 7.16.3 (`@mantine/core` + `@mantine/hooks`)
 - **Icons:** Tabler Icons 3.30.0
-- **Testing:** Vitest 4.0.7 + React Testing Library 16.3.0
+- **Testing:** Vitest 4.1.12 + React Testing Library 16.3.0
 - **Styling:** CSS Modules + Mantine CSS + PostCSS
 - **Hosting/CI/CD:** AWS Amplify (`amplify.yml`: npm ci → test → build → deploy `build/`)
 
@@ -454,6 +454,7 @@ Complete the prompt considering YAGNI and DRY concepts in software development.
 
 Evaluate for common OWASP pitfalls.
 Run automated audits like pip audit, npm audit and correct package issues.
+If `npm install`/`npm audit fix` dies with `Cannot read properties of null (reading 'edgesOut')` (npm 10 arborist peer-set bug, vitest optional peers), run it via `npx -y npm@11 ...`, then verify with a clean `npm ci` on the stock npm.
 Evaluate for harder to detect problems with the system such as IDOR vulnerabilities.
 Check `git ls-files` for committed build output / secrets (`jamcraft-app/build/` was tracked until 2026-10).
 Any new external host (script, font, iframe, API) must be added to the CSP in `customHttp.yml`; validate with the `validate-jamcraft-site` skill's header-faithful preview.
